@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashVibes | Fotografía de Eventos con Vibra Real</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F7F3EB',
+              200: '#EDE5D8',
+              300: '#DFD2BE',
+            },
+            charcoal: {
+              800: '#262422',
+              900: '#181716',
+            },
+            amberwarm: {
+                400: '#E59F52',
+              500: '#D4822A',
+              600: '#B86A1B',
+            },
+            terracotta: {
+              500: '#C86446',
+              600: '#AD4E32',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -8px rgba(24, 23, 22, 0.08)',
+            'polaroid': '0 16px 36px -10px rgba(24, 23, 22, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transiciones suaves para cambio de pestañas */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estilo sutil para grano fotográfico de fondo */
+    .bg-grain {
+      background-image: radial-gradient(rgba(24, 23, 22, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+     </style>
+</head>
+<body class="bg-cream-50 text-charcoal-900 font-sans antialiased selection:bg-amberwarm-400 selection:text-white min-h-screen flex flex-col bg-grain">
+
+  <!-- Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <!-- Identidad de Marca con Logo Oficial FlashVibes -->
+      <button onclick="switchTab('quienes-somos')" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Logo Circular Oficial (Reproducción vectorial fiel de tu logotipo; puedes reemplazarlo por <img src="tu-logo.png"> si lo subes a tu servidor) -->
+         <div class="w-12 h-12 rounded-full overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300 shrink-0">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo FlashVibes">
+            <!-- Fondo circular crema claro y doble borde negro -->
+            <circle cx="100" cy="100" r="96" fill="#F5F4EE" stroke="#141414" stroke-width="5"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#141414" stroke-width="3"/>
+            
+            <!-- Texto superior FLASHVIBES -->
+            <text x="100" y="64" text-anchor="middle" font-family="'Arial Narrow', 'Impact', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25" letter-spacing="0.5" fill="#141414">FLASHVIBES</text>
+
+            <!-- Botones superiores de la cámara -->
+            <rect x="63" y="74" width="11" height="4" rx="1" fill="#141414"/>
+            <rect x="81" y="72" width="16" height="6" rx="1" fill="#141414"/>
+            
+            <!-- Asas laterales de correa -->
+            <circle cx="49" cy="96" r="4" fill="none" stroke="#141414" stroke-width="2.5"/>
+            <circle cx="151" cy="96" r="4" fill="none" stroke="#141414" stroke-width="2.5"/>
+            
+            <!-- Cuerpo principal de la cámara retro -->
+            <rect x="52" y="78" width="96" height="58" rx="9" fill="#F5F4EE" stroke="#141414" stroke-width="4"/>
+            <!-- Franja inferior negra del cuerpo -->
+            <path d="M52 93 H148 V127 A9 9 0 0 1 139 136 H61 A9 9 0 0 1 52 127 Z" fill="#141414"/>
+            
+            <!-- Detalles superiores (visor y zapata) -->
+            <rect x="66" y="83" width="9" height="5" rx="1" fill="#141414"/>
+            <rect x="122" y="81" width="17" height="9" rx="1.5" fill="#141414"/>
+
+            <!-- Destello del flash en la esquina superior derecha -->
+            <polygon points="142,63 145,73 155,68 148,77 158,81 148,83 153,93 144,86 140,96 138,85 129,90 135,81 126,77 136,75 132,66 140,73" fill="#F5F4EE" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+            
+            <!-- Letras F y V flanqueando el lente -->
+            <text x="67" y="126" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" fill="#F5F4EE" stroke="#141414" stroke-width="1">F</text>
+            <text x="133" y="126" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" fill="#F5F4EE" stroke="#141414" stroke-width="1">V</text>
+
+             <!-- Lente central detallado (O) -->
+            <circle cx="100" cy="112" r="24" fill="#F5F4EE" stroke="#141414" stroke-width="3.5"/>
+            <circle cx="100" cy="112" r="18" fill="#141414"/>
+            <circle cx="100" cy="112" r="13" fill="none" stroke="#525252" stroke-width="1.5"/>
+            <circle cx="100" cy="112" r="8" fill="#262626"/>
+            <circle cx="100" cy="112" r="4" fill="#0A0A0A"/>
+            <!-- Reflejos de cristal en el lente -->
+            <circle cx="94" cy="106" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="105" cy="117" r="1.4" fill="#FFFFFF" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <div class="text-left">
+          <span class="font-serif text-2xl font-bold tracking-tight text-charcoal-900 block leading-none">
+            Flash<span class="text-amberwarm-500 italic">Vibes</span>
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-charcoal-800/60 font-medium">
+            @flashvivessv
+          </span>
+        </div>
+      </button>
+
+      <!-- Navegación Interactiva de 3 Pestañas -->
+      <nav aria-label="Navegación principal" class="w-full sm:w-auto bg-cream-100 p-1.5 rounded-2xl border border-cream-200 flex items-center justify-between sm:justify-center gap-1 shadow-inner">
+        <button 
+          id="tab-btn-quienes-somos"
+          onclick="switchTab('quienes-somos')"
+          class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 bg-charcoal-900 text-cream-50 shadow-sm"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>¿Qué somos?</span>
+        </button>
+
+        <button 
+          id="tab-btn-tarifas"
+          onclick="switchTab('tarifas')"
+          class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-charcoal-800 hover:bg-cream-200/70"
+        >
+          <i data-lucide="tag" class="w-4 h-4"></i>
+          <span>Tarifas</span>
+        </button>
+
+        <button 
+          id="tab-btn-instagram"
+          onclick="switchTab('instagram')"
+          class="tab-btn flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 text-charcoal-800 hover:bg-cream-200/70"
+        >
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Instagram</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- ========================================== -->
+    <!-- PESTAÑA 1: ¿QUÉ SOMOS?                     -->
+    <!-- ========================================== -->
+    <section id="panel-quienes-somos" class="tab-panel active">
+      <div class="max-w-3xl mx-auto space-y-8 py-2 sm:py-4">
+
+        <!-- Encabezado Editorial Centrado -->
+        <div class="text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 border border-cream-300 text-charcoal-800 text-xs font-semibold tracking-wide">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amberwarm-600"></i>
+            <span>FOTOGRAFÍA ESPONTÁNEA Y AUTÉNTICA</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal-900 leading-[1.1]">
+            Flash<span class="text-amberwarm-500 italic">Vibes</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-terracotta-600 max-w-xl mx-auto">
+            Toma de fotografías para crear recuerdos inolvidables
+          </p>
+        </div>
+
+        <!-- Tarjeta Principal con el Texto de la Marca -->
+        <div class="bg-white/95 border border-cream-200 rounded-3xl p-7 sm:p-10 shadow-soft relative">
+          <i data-lucide="quote" class="w-9 h-9 text-amberwarm-400/40 absolute top-6 right-7"></i>
+          <p class="text-charcoal-800 text-lg sm:text-xl leading-relaxed font-normal text-center sm:text-left">
+            "Somos un negocio donde no solo tomamos fotos bonitas; capturamos la vibra real de un momento con calidad profesional, para que guardes tus recuerdos tal y como los sentiste, mientras tú te dedicas únicamente a disfrutar cada segundo con tus personas favoritas."
+            </p>
+        </div>
+
+        <!-- Pilares de Valor -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-cream-100/90 border border-cream-200 rounded-2xl p-5 text-center space-y-1.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-terracotta-500 flex items-center justify-center mx-auto shadow-sm mb-2">
+              <i data-lucide="heart" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-bold text-charcoal-900">100% Natural</p>
+            <p class="text-xs text-charcoal-800/70">Risas y gestos espontáneos sin poses rígidas.</p>
+          </div>
+
+          <div class="bg-cream-100/90 border border-cream-200 rounded-2xl p-5 text-center space-y-1.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-amberwarm-600 flex items-center justify-center mx-auto shadow-sm mb-2">
+              <i data-lucide="aperture" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-bold text-charcoal-900">Calidad Profesional</p>
+            <p class="text-xs text-charcoal-800/70">Equipo e iluminación pensados para cada ambiente.</p>
+          </div>
+
+          <div class="bg-cream-100/90 border border-cream-200 rounded-2xl p-5 text-center space-y-1.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-charcoal-900 flex items-center justify-center mx-auto shadow-sm mb-2">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+             <p class="text-sm font-bold text-charcoal-900">Edición Cuidada</p>
+            <p class="text-xs text-charcoal-800/70">Acabado estético listo para compartir y conservar.</p>
+          </div>
+        </div>
+
+        <!-- Llamado a la Acción hacia Tarifas -->
+        <div class="pt-2 flex justify-center">
+          <button 
+            onclick="switchTab('tarifas')"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-charcoal-900 hover:bg-amberwarm-500 text-cream-50 font-semibold text-sm sm:text-base transition-all duration-300 shadow-soft flex items-center justify-center gap-2.5 group"
+          >
+            <span>Ver paquetes y tarifas</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+     <!-- ========================================== -->
+    <!-- PESTAÑA 2: TARIFAS                         -->
+    <!-- ========================================== -->
+    <section id="panel-tarifas" class="tab-panel">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cream-200 text-charcoal-800 text-xs font-semibold tracking-wider uppercase">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amberwarm-600"></i>
+          Paquetes Fotográficos
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900">
+          Elige la cobertura ideal para tu evento
+        </h2>
+        <p class="text-charcoal-800/80 text-sm sm:text-base">
+          Todos nuestros paquetes incluyen edición profesional con el estilo cálido y auténtico de <strong class="text-charcoal-900">FlashVibes</strong>.
+        </p>
+      </div>
+
+      <!-- Grid de 3 Tarjetas de Precios -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- Paquete 1: Básico -->
+        <div class="bg-white rounded-3xl border border-cream-200 p-7 shadow-soft flex flex-col justify-between hover:border-amberwarm-400 transition-all duration-300">
+          <div>
+             <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-charcoal-800/60">Paquete 01</span>
+              <div class="w-9 h-9 rounded-xl bg-cream-100 text-charcoal-800 flex items-center justify-center">
+                <i data-lucide="sun" class="w-4 h-4"></i>
+              </div>
+            </div>
+            
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900">Básico</h3>
+            <p class="text-xs text-charcoal-800/70 mt-1">Ideal para reuniones íntimas o sesiones cortas.</p>
+
+            <div class="my-6 pb-6 border-b border-cream-200">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-bold text-charcoal-900">$60</span>
+                <span class="text-sm font-medium text-charcoal-800/60">.00 USD</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-charcoal-800 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-3 h-3"></i>
+                </span>
+                <span><strong>1 - 2 horas</strong> de cobertura</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="image" class="w-3 h-3"></i>
+                </span>
+                <span><strong>30 - 50 fotos</strong> digitales</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3 h-3"></i>
+                </span>
+                <span><strong>Con edición</strong> profesional incluida</span>
+              </li>
+            </ul>
+          </div>
+
+          <button 
+            onclick="selectPackageAndGoToInstagram('Paquete Básico ($60.00)')"
+            class="w-full py-3.5 px-5 rounded-2xl bg-cream-100 hover:bg-charcoal-900 text-charcoal-900 hover:text-cream-50 font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 border border-cream-300 hover:border-charcoal-900"
+          >
+            <span>Cotizar / Reservar</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Paquete 2: Estándar (DESTACADO) -->
+        <div class="bg-charcoal-900 text-cream-50 rounded-3xl p-7 sm:p-8 shadow-polaroid flex flex-col justify-between relative border-2 border-amberwarm-500 md:-translate-y-2">
+          <!-- Etiqueta Más Elegido -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amberwarm-500 text-white text-[11px] font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
+            ★ Más Popular
+          </div>
+
+           <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-amberwarm-400">Paquete 02</span>
+              <div class="w-9 h-9 rounded-xl bg-white/10 text-amberwarm-400 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-white">Estándar</h3>
+            <p class="text-xs text-cream-200/75 mt-1">El equilibrio perfecto para cumpleaños y celebraciones.</p>
+
+            <div class="my-6 pb-6 border-b border-white/15">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl sm:text-5xl font-bold text-white">$100</span>
+                <span class="text-sm font-medium text-cream-200/70">.00 USD</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-cream-100 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-amberwarm-500/20 text-amberwarm-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-3 h-3"></i>
+                </span>
+                <span><strong>3 - 4 horas</strong> de cobertura</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-amberwarm-500/20 text-amberwarm-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="image" class="w-3 h-3"></i>
+                </span>
+                <span><strong>60 - 70 fotos</strong> digitales</span>
+              </li>
+               <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-amberwarm-500/20 text-amberwarm-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3 h-3"></i>
+                </span>
+                <span><strong>Con edición</strong> profesional incluida</span>
+              </li>
+            </ul>
+          </div>
+
+          <button 
+            onclick="selectPackageAndGoToInstagram('Paquete Estándar ($100.00)')"
+            class="w-full py-3.5 px-5 rounded-2xl bg-amberwarm-500 hover:bg-amberwarm-400 text-white font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 shadow-md"
+          >
+            <span>Cotizar / Reservar</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+         <!-- Paquete 3: Premium -->
+        <div class="bg-white rounded-3xl border border-cream-200 p-7 shadow-soft flex flex-col justify-between hover:border-amberwarm-400 transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-charcoal-800/60">Paquete 03</span>
+              <div class="w-9 h-9 rounded-xl bg-cream-100 text-terracotta-500 flex items-center justify-center">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+              </div>
+            </div>
+            
+            <h3 class="font-serif text-2xl font-bold text-charcoal-900">Premium</h3>
+            <p class="text-xs text-charcoal-800/70 mt-1">Cobertura completa para eventos grandes e inolvidables.</p>
+
+            <div class="my-6 pb-6 border-b border-cream-200">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-bold text-charcoal-900">$150</span>
+                <span class="text-sm font-medium text-charcoal-800/60">.00 USD</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-charcoal-800 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-3 h-3"></i>
+                </span>
+                <span><strong>5 - 6 horas</strong> de cobertura</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="image" class="w-3 h-3"></i>
+                </span>
+                <span><strong>90 - 100 fotos</strong> digitales</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-cream-200 text-charcoal-900 flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3 h-3"></i>
+                </span>
+                <span><strong>Con edición</strong> profesional incluida</span>
+              </li>
+                </ul>
+          </div>
+
+          <button 
+            onclick="selectPackageAndGoToInstagram('Paquete Premium ($150.00)')"
+            class="w-full py-3.5 px-5 rounded-2xl bg-cream-100 hover:bg-charcoal-900 text-charcoal-900 hover:text-cream-50 font-semibold text-sm transition-colors duration-200 flex items-center justify-center gap-2 border border-cream-300 hover:border-charcoal-900"
+          >
+            <span>Cotizar / Reservar</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+     <!-- ========================================== -->
+    <!-- PESTAÑA 3: INSTAGRAM                       -->
+    <!-- ========================================== -->
+    <section id="panel-instagram" class="tab-panel">
+      <div class="max-w-2xl mx-auto py-2 sm:py-4">
+        
+        <!-- Banner de Notificación si viene desde un paquete -->
+        <div id="selected-package-banner" class="hidden mb-6 bg-amberwarm-500/15 border border-amberwarm-500/40 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <i data-lucide="calendar-check" class="w-5 h-5 text-amberwarm-600 shrink-0"></i>
+            <p class="text-xs sm:text-sm text-charcoal-900">
+              ¡Excelente elección! Escríbenos por DM mencionando el <strong id="selected-package-name">Paquete Estándar</strong> para verificar disponibilidad.
+            </p>
+          </div>
+           <button onclick="hidePackageBanner()" class="text-charcoal-800/60 hover:text-charcoal-900 p-1" aria-label="Cerrar aviso">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Tarjeta Principal de Perfil Instagram (Limpia y sin galería externa) -->
+        <div class="bg-white rounded-3xl border border-cream-200 p-8 sm:p-12 shadow-soft text-center">
+          
+            <!-- Logo Oficial Circular FlashVibes como Foto de Perfil -->
+          <div class="relative inline-block mb-6">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-tr from-amberwarm-500 via-terracotta-500 to-amberwarm-400 shadow-polaroid mx-auto">
+              <div class="w-full h-full rounded-full overflow-hidden bg-[#F5F4EE] border-2 border-white">
+                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perfil Instagram FlashVibes">
+                  <circle cx="100" cy="100" r="96" fill="#F5F4EE" stroke="#141414" stroke-width="5"/>
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="#141414" stroke-width="3"/>
+                  <text x="100" y="64" text-anchor="middle" font-family="'Arial Narrow', 'Impact', 'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25" letter-spacing="0.5" fill="#141414">FLASHVIBES</text>
+                  <rect x="63" y="74" width="11" height="4" rx="1" fill="#141414"/>
+                  <rect x="81" y="72" width="16" height="6" rx="1" fill="#141414"/>
+                  <circle cx="49" cy="96" r="4" fill="none" stroke="#141414" stroke-width="2.5"/>
+                  <circle cx="151" cy="96" r="4" fill="none" stroke="#141414" stroke-width="2.5"/>
+                  <rect x="52" y="78" width="96" height="58" rx="9" 
+                  fill="#F5F4EE" stroke="#141414" stroke-width="4"/>
+                  <path d="M52 93 H148 V127 A9 9 0 0 1 139 136 H61 A9 9 0 0 1 52 127 Z" fill="#141414"/>
+                  <rect x="66" y="83" width="9" height="5" rx="1" fill="#141414"/>
+                  <rect x="122" y="81" width="17" height="9" rx="1.5" fill="#141414"/>
+                  <polygon points="142,63 145,73 155,68 148,77 158,81 148,83 153,93 144,86 140,96 138,85 129,90 135,81 126,77 136,75 132,66 140,73" fill="#F5F4EE" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/>
+                  <text x="67" y="126" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" fill="#F5F4EE" stroke="#141414" stroke-width="1">F</text>
+                  <text x="133" y="126" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="31" fill="#F5F4EE" stroke="#141414" stroke-width="1">V</text>
+                  <circle cx="100" cy="112" r="24" fill="#F5F4EE" stroke="#141414" stroke-width="3.5"/>
+                  <circle cx="100" cy="112" r="18" fill="#141414"/>
+                  <circle cx="100" cy="112" r="13" fill="none" stroke="#525252" stroke-width="1.5"/>
+                   <circle cx="100" cy="112" r="8" fill="#262626"/>
+                  <circle cx="100" cy="112" r="4" fill="#0A0A0A"/>
+                  <circle cx="94" cy="106" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+                  <circle cx="105" cy="117" r="1.4" fill="#FFFFFF" opacity="0.6"/>
+                </svg>
+              </div>
+            </div>
+            <div class="absolute bottom-1 right-1 bg-charcoal-900 text-white p-2 rounded-full border-2 border-white shadow-sm">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <!-- Información del Perfil -->
+          <div class="space-y-3 max-w-md mx-auto">
+            <div class="inline-flex items-center gap-2 justify-center">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900">@flashvivessv</h2>
+            </div>
+            
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-cream-100 border border-cream-200 text-xs font-semibold text-charcoal-800">
+                Toma de fotografías para crear recuerdos inolvidables
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-charcoal-800/80 leading-relaxed pt-1">
+              Síguenos en Instagram para ver nuestro trabajo más reciente, descubrir historias detrás de cámaras y escribirnos por mensaje directo para reservar tu fecha.
+            </p>
+          </div>
+
+          <!-- Botones de Acción (Abrir IG + Copiar Usuario) -->
+          <div class="mt-8 pt-6 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a 
+              href="https://www.instagram.com/flashvivessv/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-charcoal-900 hover:bg-terracotta-600 text-cream-50 font-semibold text-sm sm:text-base transition-colors duration-300 flex items-center justify-center gap-2.5 shadow-soft"
+            >
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+              <span>Abrir @flashvivessv</span>
+              <i data-lucide="external-link" class="w-4 h-4 opacity-80"></i>
+            </a>
+
+            <button 
+              id="copy-handle-btn"
+              onclick="copyInstagramHandle()"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-charcoal-900 font-semibold text-sm sm:text-base border border-cream-300 transition-all duration-200 flex items-center justify-center gap-2"
+            >
+              <i id="copy-icon" data-lucide="copy" class="w-4 h-4 text-charcoal-800"></i>
+              <span id="copy-text">Copiar usuario</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Minimalista -->
+  <footer class="border-t border-cream-200 bg-cream-100/60 py-6 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-charcoal-800/70">
+      <p class="font-medium">
+        © <span id="current-year"></span> <strong class="text-charcoal-900">FlashVibes</strong> — Toma de fotografías para crear recuerdos inolvidables.
+      </p>
+      <a 
+        href="https://www.instagram.com/flashvivessv/" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 font-semibold text-charcoal-900 hover:text-amberwarm-600 transition-colors"
+      >
+        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+        <span>@flashvivessv</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast de Confirmación Visual (Sin usar alert) -->
+  <div 
+    id="toast-notification" 
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-charcoal-900 text-cream-50 px-5 py-3 rounded-2xl shadow-polaroid flex items-center gap-2.5 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+  <i data-lucide="check-circle-2" class="w-4 h-4 text-amberwarm-400"></i>
+    <span id="toast-message">¡Usuario @flashvivessv copiado al portapapeles!</span>
+  </div>
+
+  <!-- Scripts de Interactividad -->
+  <script>
+    // Inicializar íconos de Lucide y año actual
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+
+    /**
+     * Cambia entre las 3 pestañas principales con animación suave
+     * @param {string} tabId - 'quienes-somos' | 'tarifas' | 'instagram'
+     */
+    function switchTab(tabId) {
+      // 1. Actualizar botones de navegación
+      const allButtons = document.querySelectorAll('.tab-btn');
+      allButtons.forEach(btn => {
+        btn.classList.remove('bg-charcoal-900', 'text-cream-50', 'shadow-sm');
+        btn.classList.add('text-charcoal-800', 'hover:bg-cream-200/70');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-charcoal-800', 'hover:bg-cream-200/70');
+        activeBtn.classList.add('bg-charcoal-900', 'text-cream-50', 'shadow-sm');
+      }
+
+      // 2. Ocultar todos los paneles y mostrar el seleccionado
+      const allPanels = document.querySelectorAll('.tab-panel');
+      allPanels.forEach(panel => {
+        panel.classList.remove('active');
+        panel.style.display = 'none';
+      });
+
+      const targetPanel = document.getElementById(`panel-${tabId}`);
+      if (targetPanel) {
+        targetPanel.style.display = 'block';
+        // Pequeño delay para disparar la transición CSS de opacidad/traslación
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            targetPanel.classList.add('active');
+          });
+        });
+      }
+
+      // Subir suavemente al inicio en dispositivos móviles
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Lleva al usuario desde una tarifa hacia la pestaña de Instagram
+     * mostrando un recordatorio del paquete elegido
+     */
+    function selectPackageAndGoToInstagram(packageName) {
+      const banner = document.getElementById('selected-package-banner');
+      const nameEl = document.getElementById('selected-package-name');
+      
+      if (banner && nameEl) {
+        nameEl.textContent = packageName;
+        banner.classList.remove('hidden');
+      }
+
+      switchTab('instagram');
+    }
+
+    function hidePackageBanner() {
+      const banner = document.getElementById('selected-package-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    /**
+     * Copia '@flashvivessv' al portapapeles de forma compatible con iframes
+     * y muestra confirmación visual en el botón y en un toast
+     */
+    function copyInstagramHandle() {
+      const handle = '@flashvivessv';
+      
+      // Crear input temporal para asegurar compatibilidad con execCommand('copy')
+      const tempInput = document.createElement('input');
+      tempInput.value = handle;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(tempInput);
+
+      // Actualizar estado visual del botón
+      const copyBtn = document.getElementById('copy-handle-btn');
+      const copyText = document.getElementById('copy-text');
+
+      if (copyBtn && copyText) {
+        copyText.textContent = '¡Copiado!';
+        copyBtn.classList.add('bg-amberwarm-500/15', 'border-amberwarm-500', 'text-amberwarm-600');
+
+        setTimeout(() => {
+          copyText.textContent = 'Copiar usuario';
+          copyBtn.classList.remove('bg-amberwarm-500/15', 'border-amberwarm-500', 'text-amberwarm-600');
+        }, 2500);
+      }
+
+      showToast(copied ? '¡Usuario @flashvivessv copiado!' : 'Usuario: @flashvivessv');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
